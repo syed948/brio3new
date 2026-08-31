@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Company — Brio3</title><meta name="description" content="Brio3 is a voice-AI platform for B2B lead pre-qualification, built by outbound operators.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/* ===== Brio3 base — inlined into every page ===== */
+:root{
+  --ink:#0A0B0D;
+  --ink-2:#101216;
+  --panel:#14171C;
+  --line:#232830;
+  --line-soft:#1a1e24;
+  --fg:#EBEDF0;
+  --fg-dim:#9AA2AD;
+  --fg-faint:#5B636E;
+  --voice:#38E1C6;
+  --data:#F5B546;
+  --icp:#8B9CFF;
+  --danger:#FF6B6B;
+  --maxw:1180px;
+  --r:14px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--fg);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,.display{font-family:'Space Grotesk','Inter',sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.mono{font-family:'Space Grotesk',monospace;font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,11,13,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:600;font-size:19px;letter-spacing:-.01em}
+.brand .mark{width:26px;height:26px}
+.navlinks{display:flex;align-items:center;gap:30px}
+.navlinks a{color:var(--fg-dim);font-size:14.5px;transition:color .2s}
+.navlinks a:hover,.navlinks a.active{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:14.5px;padding:10px 18px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:.2s var(--ease);font-family:inherit}
+.btn-primary{background:var(--voice);color:#04120F;font-weight:600}
+.btn-primary:hover{background:#5ff0d8;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line);color:var(--fg)}
+.btn-ghost:hover{border-color:var(--fg-faint);background:var(--ink-2)}
+.burger{display:none;background:none;border:0;color:var(--fg);cursor:pointer}
+
+/* sections */
+section{position:relative}
+.eyebrow{font-family:'Space Grotesk';font-size:13px;color:var(--voice);font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--voice);opacity:.6}
+.lede{color:var(--fg-dim);font-size:18px;max-width:56ch}
+
+/* footer */
+.foot{border-top:1px solid var(--line-soft);margin-top:120px;padding:56px 0 40px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.foot h5{font-family:'Space Grotesk';font-size:13px;color:var(--fg-faint);font-weight:500;margin:0 0 16px;text-transform:none}
+.foot a{display:block;color:var(--fg-dim);font-size:14px;padding:5px 0;transition:color .2s}
+.foot a:hover{color:var(--fg)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--line-soft);color:var(--fg-faint);font-size:13px}
+
+@media(max-width:860px){
+  .navlinks{position:fixed;inset:66px 0 auto 0;flex-direction:column;background:var(--ink-2);border-bottom:1px solid var(--line);padding:20px 24px;gap:4px;display:none}
+  .navlinks.open{display:flex}
+  .navlinks a{padding:12px 0;width:100%;font-size:16px}
+  .navlinks .btn{width:100%;justify-content:center;margin-top:8px}
+  .burger{display:block}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .foot-bottom{flex-direction:column;gap:12px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+.co-hero{padding:88px 0 56px}
+.co-hero h1{font-size:clamp(36px,5.4vw,58px);max-width:18ch}
+.co-hero .lede{margin-top:24px;font-size:19px}
+.co-sec{padding:48px 0;border-top:1px solid var(--line-soft)}
+.co-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:48px;align-items:start}
+.co-grid h2{font-size:28px}
+.co-grid p{color:var(--fg-dim);margin:0 0 16px;max-width:66ch}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.val{border:1px solid var(--line);border-radius:var(--r);padding:26px 24px}
+.val h4{font-size:17px;margin-bottom:10px}
+.val p{color:var(--fg-dim);font-size:14.5px;margin:0}
+.contact{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.contact a{border:1px solid var(--line);border-radius:10px;padding:12px 18px;color:var(--fg);font-size:14.5px;transition:.2s}
+.contact a:hover{border-color:var(--fg-faint);background:var(--ink-2)}
+@media(max-width:860px){.co-grid{grid-template-columns:1fr;gap:16px}.vals{grid-template-columns:1fr}}
+</style>
+</head><body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="var(--voice)"/><path d="M16 6a10 10 0 0 1 10 10" stroke="var(--voice)" stroke-width="2" stroke-linecap="round" opacity=".9"/><path d="M16 2a14 14 0 0 1 14 14" stroke="var(--data)" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M16 26a10 10 0 0 1-10-10" stroke="var(--icp)" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>brio3</a>
+<nav class="navlinks" id="nav">
+<a href="index.html">Home</a>
+<a href="use-cases.html">Use cases</a>
+<a href="pricing.html">Pricing</a>
+<a href="company.html" class="active">Company</a>
+<a class="btn btn-primary" href="#book">Book a demo</a>
+</nav>
+<button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">
+<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+</div></header>
+
+<section class="co-hero"><div class="wrap">
+  <div class="eyebrow">Company</div>
+  <h1>We built Brio3 because outbound teams deserve better than the dial-and-pray grind.</h1>
+  <p class="lede">Brio3 is a voice-AI platform for B2B lead pre-qualification. It was built by operators who spent years running outbound and knew exactly where the hours get wasted, so we made the machine to take them back.</p>
+</div></section>
+
+<section class="co-sec"><div class="wrap"><div class="co-grid">
+  <h2>The story</h2>
+  <div>
+    <p>Years of running outbound at scale taught us one uncomfortable truth: most of an SDR's day is spent reaching people who will never buy, in order to find the few who will. The talent is real, but the hours are aimed at the wrong part of the job.</p>
+    <p>Brio3 flips that. The agent absorbs the dialing and the disqualifying, and the humans keep the part machines can't do, which is winning the deal once the buyer is genuinely interested. Hard-won outbound craft, encoded into software we run for you.</p>
+  </div>
+</div></div></section>
+
+<section class="co-sec"><div class="wrap"><div class="co-grid">
+  <h2>What we hold to</h2>
+  <div class="vals">
+    <div class="val"><h4>Consent first</h4><p>DNC screening runs before dialing and consent is logged on every call. Compliance is not a bolt-on.</p></div>
+    <div class="val"><h4>Honest handoffs</h4><p>A lead is only passed to a human on a real yes. No inflating qualified counts to look busy.</p></div>
+    <div class="val"><h4>Operator-built</h4><p>Every feature comes from running outbound ourselves, not from guessing what sales teams need.</p></div>
+  </div>
+</div></div></section>
+
+<section class="co-sec" id="contact"><div class="wrap"><div class="co-grid">
+  <h2>Talk to us</h2>
+  <div>
+    <p>Whether you want a demo, a pricing conversation, or a partnership discussion, the fastest way in is a direct message. We are a small team and we answer our own inbox.</p>
+    <div class="contact">
+      <a href="mailto:hello@brio3.com">hello@brio3.com</a>
+      <a href="#book">Book a demo</a>
+    </div>
+    <p style="margin-top:20px;color:var(--fg-faint);font-size:13.5px">Brio3 · Serving outbound teams across North America, EMEA &amp; APAC.</p>
+  </div>
+</div></div></section>
+
+<section><div class="wrap"><div class="cta-band" id="book" style="margin-top:60px">
+  <div class="glow"></div>
+  <h2>See it work on your list.</h2>
+  <p>The fastest way to understand Brio3 is to watch it qualify leads you already know.</p>
+  <a class="btn btn-primary" href="mailto:hello@brio3.com?subject=Brio3%20demo">Book a demo</a>
+</div></div></section>
+
+<footer class="foot"><div class="wrap">
+<div class="foot-grid">
+<div>
+<a class="brand" href="index.html" style="margin-bottom:16px"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="var(--voice)"/><path d="M16 6a10 10 0 0 1 10 10" stroke="var(--voice)" stroke-width="2" stroke-linecap="round" opacity=".9"/><path d="M16 2a14 14 0 0 1 14 14" stroke="var(--data)" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M16 26a10 10 0 0 1-10-10" stroke="var(--icp)" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>brio3</a>
+<p style="color:var(--fg-dim);font-size:14px;max-width:34ch;margin:6px 0 0">Voice-native pre-qualification for outbound teams. Every lead that reaches your reps has already said yes.</p>
+</div>
+<div><h5>Product</h5><a href="index.html">Overview</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a></div>
+<div><h5>Company</h5><a href="company.html">About</a><a href="company.html#contact">Contact</a><a href="#book">Book a demo</a></div>
+<div><h5>Legal</h5><a href="#">Privacy</a><a href="#">Terms</a><a href="#">DNC policy</a></div>
+</div>
+<div class="foot-bottom"><span>© 2026 Brio3. All rights reserved.</span><span class="mono">North America · EMEA · APAC</span></div>
+</div></footer>
+<script>
+// close mobile nav on link tap
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+
+</body></html>

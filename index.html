@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brio3 — Pre-qualified pipeline, on autopilot</title><meta name="description" content="Brio3 calls and pre-qualifies your outbound list before a human picks up. Only leads that said yes reach your reps.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/* ===== Brio3 base — inlined into every page ===== */
+:root{
+  --ink:#0A0B0D;
+  --ink-2:#101216;
+  --panel:#14171C;
+  --line:#232830;
+  --line-soft:#1a1e24;
+  --fg:#EBEDF0;
+  --fg-dim:#9AA2AD;
+  --fg-faint:#5B636E;
+  --voice:#38E1C6;
+  --data:#F5B546;
+  --icp:#8B9CFF;
+  --danger:#FF6B6B;
+  --maxw:1180px;
+  --r:14px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--fg);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,.display{font-family:'Space Grotesk','Inter',sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.mono{font-family:'Space Grotesk',monospace;font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,11,13,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:600;font-size:19px;letter-spacing:-.01em}
+.brand .mark{width:26px;height:26px}
+.navlinks{display:flex;align-items:center;gap:30px}
+.navlinks a{color:var(--fg-dim);font-size:14.5px;transition:color .2s}
+.navlinks a:hover,.navlinks a.active{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:14.5px;padding:10px 18px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:.2s var(--ease);font-family:inherit}
+.btn-primary{background:var(--voice);color:#04120F;font-weight:600}
+.btn-primary:hover{background:#5ff0d8;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line);color:var(--fg)}
+.btn-ghost:hover{border-color:var(--fg-faint);background:var(--ink-2)}
+.burger{display:none;background:none;border:0;color:var(--fg);cursor:pointer}
+
+/* sections */
+section{position:relative}
+.eyebrow{font-family:'Space Grotesk';font-size:13px;color:var(--voice);font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--voice);opacity:.6}
+.lede{color:var(--fg-dim);font-size:18px;max-width:56ch}
+
+/* footer */
+.foot{border-top:1px solid var(--line-soft);margin-top:120px;padding:56px 0 40px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.foot h5{font-family:'Space Grotesk';font-size:13px;color:var(--fg-faint);font-weight:500;margin:0 0 16px;text-transform:none}
+.foot a{display:block;color:var(--fg-dim);font-size:14px;padding:5px 0;transition:color .2s}
+.foot a:hover{color:var(--fg)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--line-soft);color:var(--fg-faint);font-size:13px}
+
+@media(max-width:860px){
+  .navlinks{position:fixed;inset:66px 0 auto 0;flex-direction:column;background:var(--ink-2);border-bottom:1px solid var(--line);padding:20px 24px;gap:4px;display:none}
+  .navlinks.open{display:flex}
+  .navlinks a{padding:12px 0;width:100%;font-size:16px}
+  .navlinks .btn{width:100%;justify-content:center;margin-top:8px}
+  .burger{display:block}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .foot-bottom{flex-direction:column;gap:12px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* hero */
+.hero{padding:96px 0 88px;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(40px,6.4vw,74px);max-width:15ch}
+.hero .lede{margin:26px 0 34px;font-size:20px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-note{color:var(--fg-faint);font-size:13.5px;margin-top:22px;display:flex;gap:8px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--voice);box-shadow:0 0 10px var(--voice);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+/* animated signal thread behind hero */
+.signal{position:absolute;left:0;right:0;top:0;bottom:0;z-index:1;opacity:.9;pointer-events:none}
+.signal path{fill:none;stroke-width:1.4;stroke-linecap:round}
+.s1{stroke:var(--voice);opacity:.5;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.6s var(--ease) .2s forwards}
+.s2{stroke:var(--icp);opacity:.32;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.6s var(--ease) .5s forwards}
+.s3{stroke:var(--data);opacity:.28;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.6s var(--ease) .8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero-glow{position:absolute;width:520px;height:520px;right:-120px;top:-80px;background:radial-gradient(circle,rgba(56,225,198,.14),transparent 62%);z-index:0;filter:blur(6px)}
+
+/* strip */
+.strip{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:22px 0}
+.strip .wrap{display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:space-between;color:var(--fg-faint);font-size:13px}
+.strip .mono{color:var(--fg-dim)}
+
+/* three layers */
+.layers{padding:110px 0 20px}
+.sec-head{max-width:60ch;margin-bottom:56px}
+.sec-head h2{font-size:clamp(30px,4.2vw,46px);margin-top:6px}
+.layer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.layer{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;position:relative;overflow:hidden}
+.layer::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px}
+.layer.v::before{background:var(--voice)}
+.layer.i::before{background:var(--icp)}
+.layer.d::before{background:var(--data)}
+.layer .ico{width:34px;height:34px;margin-bottom:20px}
+.layer h3{font-size:21px;margin-bottom:10px}
+.layer p{color:var(--fg-dim);font-size:15px;margin:0}
+.layer .tag{position:absolute;top:24px;right:24px;font-family:'Space Grotesk';font-size:12px;color:var(--fg-faint)}
+
+/* how it works — real sequence, numbers justified */
+.how{padding:110px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.step{padding:32px 26px;border-right:1px solid var(--line);position:relative}
+.step:last-child{border-right:0}
+.step .n{font-family:'Space Grotesk';font-size:13px;color:var(--voice);margin-bottom:18px}
+.step h4{font-size:17px;margin-bottom:8px}
+.step p{color:var(--fg-dim);font-size:14px;margin:0}
+
+/* metrics */
+.metrics{padding:40px 0 20px}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.metric{border:1px solid var(--line);border-radius:var(--r);padding:34px 28px}
+.metric .big{font-family:'Space Grotesk';font-size:46px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.metric .big.v{color:var(--voice)}.metric .big.d{color:var(--data)}.metric .big.i{color:var(--icp)}
+.metric p{color:var(--fg-dim);font-size:14.5px;margin:14px 0 0}
+
+/* cta band */
+.cta-band{margin-top:110px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--ink-2),var(--panel));padding:64px 48px;text-align:center;position:relative;overflow:hidden}
+.cta-band h2{font-size:clamp(28px,4vw,42px);margin-bottom:16px}
+.cta-band p{color:var(--fg-dim);max-width:52ch;margin:0 auto 30px}
+.cta-band .glow{position:absolute;left:50%;top:-40%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(circle,rgba(56,225,198,.10),transparent 60%)}
+
+@media(max-width:860px){
+  .layer-grid,.metric-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .cta-band{padding:48px 24px}
+}
+</style>
+</head><body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="var(--voice)"/><path d="M16 6a10 10 0 0 1 10 10" stroke="var(--voice)" stroke-width="2" stroke-linecap="round" opacity=".9"/><path d="M16 2a14 14 0 0 1 14 14" stroke="var(--data)" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M16 26a10 10 0 0 1-10-10" stroke="var(--icp)" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>brio3</a>
+<nav class="navlinks" id="nav">
+<a href="index.html" class="active">Home</a>
+<a href="use-cases.html">Use cases</a>
+<a href="pricing.html">Pricing</a>
+<a href="company.html">Company</a>
+<a class="btn btn-primary" href="#book">Book a demo</a>
+</nav>
+<button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">
+<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+</div></header>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <svg class="signal" viewBox="0 0 1400 640" preserveAspectRatio="none" aria-hidden="true">
+    <path class="s1" d="M0 340 Q220 340 300 340 T460 300 500 380 540 260 580 420 620 340 T860 340 940 300 1000 380 1060 340 T1400 340"/>
+    <path class="s2" d="M0 420 Q300 420 500 420 T900 460 1000 400 1100 440 1400 420"/>
+    <path class="s3" d="M0 250 Q350 250 650 250 T1050 220 1180 270 1400 250"/>
+  </svg>
+  <div class="wrap">
+    <h1>Every lead that reaches your reps has already said yes.</h1>
+    <p class="lede">Brio3 calls, listens, and pre-qualifies your outbound list before a human ever picks up the phone. Your team spends its hours on conversations that convert, not dials that don't.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#book">Book a demo</a>
+      <a class="btn btn-ghost" href="use-cases.html">See how teams use it</a>
+    </div>
+    <div class="hero-note"><span class="dot"></span> Screened against DNC lists before a single call is placed.</div>
+  </div>
+</section>
+
+<div class="strip"><div class="wrap">
+  <span>Trusted by outbound teams across</span>
+  <span class="mono">North America · EMEA · APAC</span>
+  <span>SDR-as-a-service · pipeline · voice AI</span>
+</div></div>
+
+<section class="layers"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">One system, three layers</div>
+    <h2>Qualification is a data problem, a targeting problem, and a conversation problem. Brio3 handles all three.</h2>
+  </div>
+  <div class="layer-grid">
+    <div class="layer v">
+      <span class="tag">Layer 01</span>
+      <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M6 16v4M12 10v16M18 4v24M24 12v10M30 16v4"/></svg>
+      <h3>The voice agent</h3>
+      <p>A phone-native agent that dials, holds a real conversation, handles objections, and books the meeting. Natural turn-taking, sub-second response, no robotic script feel.</p>
+    </div>
+    <div class="layer i">
+      <span class="tag">Layer 02</span>
+      <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="var(--icp)" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="11"/><path d="M16 5v22M5 16h22"/></svg>
+      <h3>The expert ICP</h3>
+      <p>A curated ideal-customer profile built with your team, not scraped from a template. The agent knows who is worth a full conversation and who to disqualify fast.</p>
+    </div>
+    <div class="layer d">
+      <span class="tag">Layer 03</span>
+      <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="var(--data)" stroke-width="2" stroke-linecap="round"><path d="M6 9c0-2 4-4 10-4s10 2 10 4-4 4-10 4-10-2-10-4Z"/><path d="M6 9v14c0 2 4 4 10 4s10-2 10-4V9"/><path d="M6 16c0 2 4 4 10 4s10-2 10-4"/></svg>
+      <h3>Reconciled contact data</h3>
+      <p>Aggregated and cross-checked B2B contacts matched to your ICP, then screened against DNC lists before the agent ever dials. Clean in, compliant out.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="how"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">How it works</div>
+    <h2>From raw list to booked meeting, in four moves.</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="n">Step 1</div><h4>Define the ICP</h4><p>We build your ideal-customer profile and the disqualification rules the agent will hold to.</p></div>
+    <div class="step"><div class="n">Step 2</div><h4>Match &amp; screen data</h4><p>Contacts are reconciled to the ICP and checked against DNC lists before anything is dialed.</p></div>
+    <div class="step"><div class="n">Step 3</div><h4>The agent calls</h4><p>Brio3 works the list, qualifies live, and books meetings straight onto your calendar.</p></div>
+    <div class="step"><div class="n">Step 4</div><h4>Reps take over</h4><p>Only warm, consented, ICP-fit leads reach a human, with the full call context attached.</p></div>
+  </div>
+</div></section>
+
+<section class="metrics"><div class="wrap">
+  <div class="metric-grid">
+    <div class="metric"><div class="big v">0 wasted dials</div><p>Reps stop cold-dialing. Every conversation they have is with someone already qualified and interested.</p></div>
+    <div class="metric"><div class="big d">24/7 coverage</div><p>The agent works every time zone and every hour of your dialing window without a headcount ceiling.</p></div>
+    <div class="metric"><div class="big i">One clear yes</div><p>Consent, fit, and intent confirmed on the call, so nothing gets handed off on a maybe.</p></div>
+  </div>
+
+  <div class="cta-band" id="book">
+    <div class="glow"></div>
+    <h2>See Brio3 qualify one of your lists.</h2>
+    <p>Bring a real segment of your outbound list. We'll show you what a qualified handoff looks like when the machine does the dialing.</p>
+    <a class="btn btn-primary" href="mailto:hello@brio3.com?subject=Brio3%20demo">Book a demo</a>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+<div class="foot-grid">
+<div>
+<a class="brand" href="index.html" style="margin-bottom:16px"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="var(--voice)"/><path d="M16 6a10 10 0 0 1 10 10" stroke="var(--voice)" stroke-width="2" stroke-linecap="round" opacity=".9"/><path d="M16 2a14 14 0 0 1 14 14" stroke="var(--data)" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M16 26a10 10 0 0 1-10-10" stroke="var(--icp)" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>brio3</a>
+<p style="color:var(--fg-dim);font-size:14px;max-width:34ch;margin:6px 0 0">Voice-native pre-qualification for outbound teams. Every lead that reaches your reps has already said yes.</p>
+</div>
+<div><h5>Product</h5><a href="index.html">Overview</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a></div>
+<div><h5>Company</h5><a href="company.html">About</a><a href="company.html#contact">Contact</a><a href="#book">Book a demo</a></div>
+<div><h5>Legal</h5><a href="#">Privacy</a><a href="#">Terms</a><a href="#">DNC policy</a></div>
+</div>
+<div class="foot-bottom"><span>© 2026 Brio3. All rights reserved.</span><span class="mono">North America · EMEA · APAC</span></div>
+</div></footer>
+<script>
+// close mobile nav on link tap
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+
+</body></html>

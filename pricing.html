@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing — Brio3</title><meta name="description" content="Brio3 is priced on connected minutes, not seats. You pay for conversations that actually happened.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/* ===== Brio3 base — inlined into every page ===== */
+:root{
+  --ink:#0A0B0D;
+  --ink-2:#101216;
+  --panel:#14171C;
+  --line:#232830;
+  --line-soft:#1a1e24;
+  --fg:#EBEDF0;
+  --fg-dim:#9AA2AD;
+  --fg-faint:#5B636E;
+  --voice:#38E1C6;
+  --data:#F5B546;
+  --icp:#8B9CFF;
+  --danger:#FF6B6B;
+  --maxw:1180px;
+  --r:14px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--fg);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,.display{font-family:'Space Grotesk','Inter',sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.mono{font-family:'Space Grotesk',monospace;font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,11,13,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:600;font-size:19px;letter-spacing:-.01em}
+.brand .mark{width:26px;height:26px}
+.navlinks{display:flex;align-items:center;gap:30px}
+.navlinks a{color:var(--fg-dim);font-size:14.5px;transition:color .2s}
+.navlinks a:hover,.navlinks a.active{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:14.5px;padding:10px 18px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:.2s var(--ease);font-family:inherit}
+.btn-primary{background:var(--voice);color:#04120F;font-weight:600}
+.btn-primary:hover{background:#5ff0d8;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line);color:var(--fg)}
+.btn-ghost:hover{border-color:var(--fg-faint);background:var(--ink-2)}
+.burger{display:none;background:none;border:0;color:var(--fg);cursor:pointer}
+
+/* sections */
+section{position:relative}
+.eyebrow{font-family:'Space Grotesk';font-size:13px;color:var(--voice);font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--voice);opacity:.6}
+.lede{color:var(--fg-dim);font-size:18px;max-width:56ch}
+
+/* footer */
+.foot{border-top:1px solid var(--line-soft);margin-top:120px;padding:56px 0 40px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.foot h5{font-family:'Space Grotesk';font-size:13px;color:var(--fg-faint);font-weight:500;margin:0 0 16px;text-transform:none}
+.foot a{display:block;color:var(--fg-dim);font-size:14px;padding:5px 0;transition:color .2s}
+.foot a:hover{color:var(--fg)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--line-soft);color:var(--fg-faint);font-size:13px}
+
+@media(max-width:860px){
+  .navlinks{position:fixed;inset:66px 0 auto 0;flex-direction:column;background:var(--ink-2);border-bottom:1px solid var(--line);padding:20px 24px;gap:4px;display:none}
+  .navlinks.open{display:flex}
+  .navlinks a{padding:12px 0;width:100%;font-size:16px}
+  .navlinks .btn{width:100%;justify-content:center;margin-top:8px}
+  .burger{display:block}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .foot-bottom{flex-direction:column;gap:12px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+.pr-hero{padding:88px 0 40px;text-align:center}
+.pr-hero h1{font-size:clamp(36px,5.4vw,58px)}
+.pr-hero .lede{margin:22px auto 0}
+.plans{padding:40px 0}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:34px 30px;display:flex;flex-direction:column;position:relative}
+.plan.feat{border-color:var(--voice);box-shadow:0 0 0 1px var(--voice),0 20px 60px -30px rgba(56,225,198,.5)}
+.flag{position:absolute;top:20px;right:24px;font-family:'Space Grotesk';font-size:12px;color:var(--voice)}
+.plan h3{font-size:20px}
+.plan .price{font-family:'Space Grotesk';font-size:40px;font-weight:600;letter-spacing:-.03em;margin:18px 0 4px;line-height:1}
+.plan .per{color:var(--fg-faint);font-size:13.5px;margin-bottom:22px}
+.plan .desc{color:var(--fg-dim);font-size:14.5px;margin-bottom:24px;min-height:44px}
+.plan ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px;flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--fg)}
+.plan li svg{flex:0 0 auto;margin-top:3px}
+.plan .btn{width:100%;justify-content:center}
+.note{color:var(--fg-faint);font-size:13.5px;text-align:center;margin-top:28px}
+/* faq */
+.faq{padding:80px 0}
+.faq h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:36px}
+.q{border-top:1px solid var(--line-soft);padding:22px 0}
+.q:last-child{border-bottom:1px solid var(--line-soft)}
+.q h4{font-size:17px;margin-bottom:8px}
+.q p{color:var(--fg-dim);margin:0;font-size:15px;max-width:70ch}
+@media(max-width:860px){.plan-grid{grid-template-columns:1fr}}
+</style>
+</head><body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="var(--voice)"/><path d="M16 6a10 10 0 0 1 10 10" stroke="var(--voice)" stroke-width="2" stroke-linecap="round" opacity=".9"/><path d="M16 2a14 14 0 0 1 14 14" stroke="var(--data)" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M16 26a10 10 0 0 1-10-10" stroke="var(--icp)" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>brio3</a>
+<nav class="navlinks" id="nav">
+<a href="index.html">Home</a>
+<a href="use-cases.html">Use cases</a>
+<a href="pricing.html" class="active">Pricing</a>
+<a href="company.html">Company</a>
+<a class="btn btn-primary" href="#book">Book a demo</a>
+</nav>
+<button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">
+<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+</div></header>
+
+<section class="pr-hero"><div class="wrap">
+  <div class="eyebrow" style="justify-content:center">Pricing</div>
+  <h1>Priced on connected minutes, not seats.</h1>
+  <p class="lede">You pay for conversations that actually happened. Dials that don't connect cost you nothing.</p>
+</div></section>
+
+<section class="plans"><div class="wrap"><div class="plan-grid">
+  <div class="plan">
+    <h3>Starter</h3>
+    <div class="price">Contact us</div>
+    <div class="per">for early-stage outbound teams</div>
+    <p class="desc">One list, one ICP, one clean pipeline to prove the model.</p>
+    <ul><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>Up to 2,000 connected minutes / mo</span></li><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>One ICP build</span></li><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>DNC screening included</span></li><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>Calendar booking integration</span></li><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>Email support</span></li></ul>
+    <a class="btn btn-ghost" href="#book">Get started</a>
+  </div>
+  <div class="plan feat">
+    <span class="flag">Most teams start here</span>
+    <h3>Growth</h3>
+    <div class="price">Contact us</div>
+    <div class="per">for scaling SDR & agency teams</div>
+    <p class="desc">The full three-layer stack with data included and room to run volume.</p>
+    <ul><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>Up to 10,000 connected minutes / mo</span></li><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>Multiple ICPs / segments</span></li><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>DNC screening + consent logging</span></li><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>Reconciled contact data included</span></li><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>Priority support & shared Slack</span></li></ul>
+    <a class="btn btn-primary" href="#book">Book a demo</a>
+  </div>
+  <div class="plan">
+    <h3>Scale</h3>
+    <div class="price">Custom</div>
+    <div class="per">for high-volume & regulated</div>
+    <p class="desc">Dedicated infrastructure, custom data, and compliance controls.</p>
+    <ul><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>Unlimited connected minutes</span></li><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>Per-client ICP infrastructure</span></li><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>Custom data providers & routing</span></li><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>Dedicated success manager</span></li><li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--voice)" stroke-width="2" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg><span>SLA & security review</span></li></ul>
+    <a class="btn btn-ghost" href="#book">Talk to us</a>
+  </div>
+</div>
+<p class="note">Every plan screens against DNC lists before dialing and follows a technology-only responsibility model. Data availability varies by region.</p>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2>Pricing questions</h2>
+  <div class="q"><h4>Why connected minutes instead of per seat or per dial?</h4><p>Seats punish you for scaling and per-dial punishes you for bad list quality. Connected minutes tie cost directly to real conversations, which is the thing that actually creates pipeline.</p></div>
+  <div class="q"><h4>Is contact data included?</h4><p>On Growth and Scale, reconciled B2B data matched to your ICP is included and screened against DNC lists before dialing. On Starter you can bring your own list.</p></div>
+  <div class="q"><h4>Who is responsible for compliance?</h4><p>Brio3 provides the technology and screens against DNC lists. You remain responsible for lawful use of your campaigns. This is spelled out plainly in the customer agreement before you sign.</p></div>
+  <div class="q"><h4>How fast can we go live?</h4><p>Most teams are dialing within days once the ICP is defined and the data is matched. Regulated and enterprise setups take longer because of the review steps involved.</p></div>
+</div></section>
+
+<section><div class="wrap"><div class="cta-band" id="book" style="margin-top:40px">
+  <div class="glow"></div>
+  <h2>Get a number that fits your volume.</h2>
+  <p>Share your monthly dial volume and target market. We'll put real economics in front of you.</p>
+  <a class="btn btn-primary" href="mailto:hello@brio3.com?subject=Brio3%20pricing">Book a demo</a>
+</div></div></section>
+
+<footer class="foot"><div class="wrap">
+<div class="foot-grid">
+<div>
+<a class="brand" href="index.html" style="margin-bottom:16px"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="var(--voice)"/><path d="M16 6a10 10 0 0 1 10 10" stroke="var(--voice)" stroke-width="2" stroke-linecap="round" opacity=".9"/><path d="M16 2a14 14 0 0 1 14 14" stroke="var(--data)" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M16 26a10 10 0 0 1-10-10" stroke="var(--icp)" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>brio3</a>
+<p style="color:var(--fg-dim);font-size:14px;max-width:34ch;margin:6px 0 0">Voice-native pre-qualification for outbound teams. Every lead that reaches your reps has already said yes.</p>
+</div>
+<div><h5>Product</h5><a href="index.html">Overview</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a></div>
+<div><h5>Company</h5><a href="company.html">About</a><a href="company.html#contact">Contact</a><a href="#book">Book a demo</a></div>
+<div><h5>Legal</h5><a href="#">Privacy</a><a href="#">Terms</a><a href="#">DNC policy</a></div>
+</div>
+<div class="foot-bottom"><span>© 2026 Brio3. All rights reserved.</span><span class="mono">North America · EMEA · APAC</span></div>
+</div></footer>
+<script>
+// close mobile nav on link tap
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+
+</body></html>

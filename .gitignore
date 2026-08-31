@@ -1,0 +1,15 @@
+# OS files
+.DS_Store
+Thumbs.db
+*.log
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Dependencies (none used, but safe to ignore)
+node_modules/
+
+# Vercel
+.vercel
